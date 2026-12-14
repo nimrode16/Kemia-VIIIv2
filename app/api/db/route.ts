@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-export const dynamic = 'force-dynamic';
-
 type Row = Record<string, unknown>;
 
 interface DatabaseSchema {
@@ -151,7 +149,6 @@ export async function POST(req: NextRequest) {
       maybeSingle?: boolean;
     };
 
-    // Retry ciklus, ha két telefon egyszerre ment (GitHub SHA ütközés ellen)
     for (let attempt = 0; attempt < 4; attempt++) {
       const { db, sha } = await readDbFromGitHub();
       const tableRows = db[table] || [];
@@ -188,80 +185,4 @@ export async function POST(req: NextRequest) {
         const inserted: Row[] = [];
 
         for (const item of incoming) {
-          if (table === 'users' && item.username) {
-            const exists = tableRows.some(
-              (u) => String(u.username).toLowerCase() === String(item.username).trim().toLowerCase()
-            );
-            if (exists) {
-              return NextResponse.json({
-                data: null,
-                error: { message: 'Ez a felhasználónév már foglalt!' },
-              });
-            }
-          }
-
-          const newRow: Row = {
-            id: crypto.randomUUID(),
-            created_at: new Date().toISOString(),
-            ...item,
-          };
-          tableRows.push(newRow);
-          inserted.push(newRow);
-        }
-
-        db[table] = tableRows;
-        try {
-          await writeDbToGitHub(db, sha, `Insert into ${table}`);
-          const out = single || maybeSingle ? inserted[0] || null : inserted;
-          return NextResponse.json({ data: out, error: null });
-        } catch (err) {
-          if (attempt < 3 && String(err).includes('409')) continue;
-          throw err;
-        }
-      }
-
-      if (action === 'update') {
-        const patch = (values || {}) as Row;
-        const updated: Row[] = [];
-
-        db[table] = tableRows.map((row) => {
-          const match = applyFilters([row], filters).length > 0;
-          if (!match) return row;
-          const next = { ...row, ...patch };
-          updated.push(next);
-          return next;
-        });
-
-        try {
-          await writeDbToGitHub(db, sha, `Update ${table}`);
-          const out = single || maybeSingle ? updated[0] || null : updated;
-          return NextResponse.json({ data: out, error: null });
-        } catch (err) {
-          if (attempt < 3 && String(err).includes('409')) continue;
-          throw err;
-        }
-      }
-
-      if (action === 'delete') {
-        db[table] = tableRows.filter((row) => applyFilters([row], filters).length === 0);
-        try {
-          await writeDbToGitHub(db, sha, `Delete from ${table}`);
-          return NextResponse.json({ data: null, error: null });
-        } catch (err) {
-          if (attempt < 3 && String(err).includes('409')) continue;
-          throw err;
-        }
-      }
-    }
-
-    return NextResponse.json({
-      data: null,
-      error: { message: 'Túl sok párhuzamos mentés, próbáld újra!' },
-    });
-  } catch (err) {
-    return NextResponse.json(
-      { data: null, error: { message: err instanceof Error ? err.message : String(err) } },
-      { status: 500 }
-    );
-  }
-}
+          if (table
