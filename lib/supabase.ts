@@ -1,6 +1,17 @@
 type Filter = { col: string; op: string; val: unknown };
 type Row = Record<string, unknown>;
 
+interface SelectOptions {
+  count?: 'exact' | 'planned' | 'estimated';
+  head?: boolean;
+}
+
+interface QueryResult<T = any> {
+  data: T;
+  error: { message: string } | null;
+  count: number | null;
+}
+
 interface DatabaseSchema {
   users: Row[];
   game_presets: Row[];
@@ -104,11 +115,19 @@ async function writeServerDb(db: DatabaseSchema, sha?: string, message = 'Update
   }
 }
 
+function matchLike(actual: unknown, pattern: unknown): boolean {
+  const str = String(actual ?? '').toLowerCase();
+  const pat = String(pattern ?? '').toLowerCase();
+  const escaped = pat.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.');
+  return new RegExp(`^${escaped}$`, 'i').test(str);
+}
+
 function applyFilters(rows: Row[], filters: Filter[]) {
   return rows.filter((row) =>
     filters.every((f) => {
       if (f.op === 'eq') return row[f.col] === f.val;
       if (f.op === 'neq') return row[f.col] !== f.val;
+      if (f.op === 'ilike') return matchLike(row[f.col], f.val);
       return true;
     })
   );
@@ -133,9 +152,11 @@ async function runQueryOnServer(payload: {
   filters?: Filter[];
   values?: unknown;
   orderBy?: { col: string; ascending: boolean };
+  limitCount?: number;
+  headOnly?: boolean;
   single?: boolean;
   maybeSingle?: boolean;
-}) {
+}): Promise<QueryResult> {
   const tableKey = payload.table as keyof DatabaseSchema;
   const filters = payload.filters || [];
 
@@ -156,18 +177,26 @@ async function runQueryOnServer(payload: {
           return ascending ? (av > bv ? 1 : -1) : av < bv ? 1 : -1;
         });
       }
+      const totalCount = result.length;
+      if (typeof payload.limitCount === 'number' && payload.limitCount >= 0) {
+        result = result.slice(0, payload.limitCount);
+      }
       result = attachRelations(payload.table, result, db);
 
       if (payload.single) {
         if (result.length === 0) {
-          return { data: null, error: { message: 'Nincs találat' } };
+          return { data: null, error: { message: 'Nincs találat' }, count: 0 };
         }
-        return { data: result[0], error: null };
+        return { data: result[0], error: null, count: totalCount };
       }
       if (payload.maybeSingle) {
-        return { data: result[0] || null, error: null };
+        return { data: result[0] || null, error: null, count: totalCount };
       }
-      return { data: result, error: null };
+      return {
+        data: payload.headOnly ? [] : result,
+        error: null,
+        count: totalCount,
+      };
     }
 
     if (payload.action === 'insert') {
@@ -181,7 +210,7 @@ async function runQueryOnServer(payload: {
             (u) => String(u.username).toLowerCase() === String(item.username).trim().toLowerCase()
           );
           if (exists) {
-            return { data: null, error: { message: 'Ez a felhasználónév már foglalt!' } };
+            return { data: null, error: { message: 'Ez a felhasználónév már foglalt!' }, count: null };
           }
         }
 
@@ -198,7 +227,7 @@ async function runQueryOnServer(payload: {
       try {
         await writeServerDb(db, sha, `Insert into ${payload.table}`);
         const out = payload.single || payload.maybeSingle ? inserted[0] || null : inserted;
-        return { data: out, error: null };
+        return { data: out, error: null, count: inserted.length };
       } catch (err) {
         if (attempt < 3 && String(err).includes('409')) continue;
         throw err;
@@ -220,7 +249,7 @@ async function runQueryOnServer(payload: {
       try {
         await writeServerDb(db, sha, `Update ${payload.table}`);
         const out = payload.single || payload.maybeSingle ? updated[0] || null : updated;
-        return { data: out, error: null };
+        return { data: out, error: null, count: updated.length };
       } catch (err) {
         if (attempt < 3 && String(err).includes('409')) continue;
         throw err;
@@ -231,7 +260,7 @@ async function runQueryOnServer(payload: {
       db[tableKey] = tableRows.filter((row) => applyFilters([row], filters).length === 0);
       try {
         await writeServerDb(db, sha, `Delete from ${payload.table}`);
-        return { data: null, error: null };
+        return { data: null, error: null, count: null };
       } catch (err) {
         if (attempt < 3 && String(err).includes('409')) continue;
         throw err;
@@ -239,7 +268,7 @@ async function runQueryOnServer(payload: {
     }
   }
 
-  return { data: null, error: { message: 'Túl sok párhuzamos mentés, próbáld újra!' } };
+  return { data: null, error: { message: 'Túl sok párhuzamos mentés, próbáld újra!' }, count: null };
 }
 
 class QueryBuilder {
@@ -248,6 +277,8 @@ class QueryBuilder {
   private filters: Filter[] = [];
   private values: unknown = undefined;
   private orderBy?: { col: string; ascending: boolean };
+  private limitCount?: number;
+  private headOnly = false;
   private isSingle = false;
   private isMaybeSingle = false;
   private serverMode: boolean;
@@ -257,9 +288,12 @@ class QueryBuilder {
     this.serverMode = serverMode;
   }
 
-  select(_columns?: string) {
+  select(_columns?: string, opts?: SelectOptions) {
     if (this.action !== 'insert' && this.action !== 'update') {
       this.action = 'select';
+    }
+    if (opts?.head) {
+      this.headOnly = true;
     }
     return this;
   }
@@ -291,8 +325,18 @@ class QueryBuilder {
     return this;
   }
 
+  ilike(col: string, val: string) {
+    this.filters.push({ col, op: 'ilike', val });
+    return this;
+  }
+
   order(col: string, opts?: { ascending?: boolean }) {
     this.orderBy = { col, ascending: opts?.ascending ?? true };
+    return this;
+  }
+
+  limit(count: number) {
+    this.limitCount = count;
     return this;
   }
 
@@ -306,13 +350,15 @@ class QueryBuilder {
     return this;
   }
 
-  private async execute() {
+  private async execute(): Promise<QueryResult> {
     const payload = {
       table: this.table,
       action: this.action,
       filters: this.filters,
       values: this.values,
       orderBy: this.orderBy,
+      limitCount: this.limitCount,
+      headOnly: this.headOnly,
       single: this.isSingle,
       maybeSingle: this.isMaybeSingle,
     };
@@ -321,7 +367,11 @@ class QueryBuilder {
       try {
         return await runQueryOnServer(payload);
       } catch (err) {
-        return { data: null, error: { message: err instanceof Error ? err.message : String(err) } };
+        return {
+          data: null,
+          error: { message: err instanceof Error ? err.message : String(err) },
+          count: null,
+        };
       }
     }
 
@@ -333,8 +383,8 @@ class QueryBuilder {
     return res.json();
   }
 
-  then<TResult1 = unknown, TResult2 = never>(
-    onfulfilled?: ((value: { data: any; error: any }) => TResult1 | PromiseLike<TResult1>) | null,
+  then<TResult1 = QueryResult, TResult2 = never>(
+    onfulfilled?: ((value: QueryResult) => TResult1 | PromiseLike<TResult1>) | null,
     onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | null
   ): Promise<TResult1 | TResult2> {
     return this.execute().then(onfulfilled, onrejected);
