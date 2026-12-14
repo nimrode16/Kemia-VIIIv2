@@ -110,7 +110,11 @@
       "preset_id": "4dbc8c50-3a61-44da-9b12-f3ed7fb2d491",
       "mode": "NIMROD",
       "score": 100,
-      "board_position": 0
+      "board_position": 0,
+      "current_question_idx": 0,
+      "status": "IN_PROGRESS",
+      "time_remaining_sec": 300,
+      "hints_used": 0
     }
   ],
   "guess_logs": []
