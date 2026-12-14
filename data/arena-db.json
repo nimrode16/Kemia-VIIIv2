@@ -115,6 +115,19 @@
       "status": "IN_PROGRESS",
       "time_remaining_sec": 300,
       "hints_used": 0
+    },
+    {
+      "id": "f6c13f95-2cbd-478d-842e-f5ab73bb5bfd",
+      "created_at": "2026-12-14T17:45:45.807Z",
+      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
+      "preset_id": "4dbc8c50-3a61-44da-9b12-f3ed7fb2d491",
+      "mode": "NIMROD",
+      "score": 100,
+      "board_position": 0,
+      "current_question_idx": 0,
+      "hints_used": 0,
+      "status": "IN_PROGRESS",
+      "time_remaining_sec": 300
     }
   ],
   "guess_logs": []
