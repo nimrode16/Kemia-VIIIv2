@@ -142,6 +142,17 @@
       "guessed_word": "BOLYAI",
       "is_correct": true,
       "elapsed_sec": 8
+    },
+    {
+      "id": "ab9501a4-8b47-42ed-834e-c208138b9c13",
+      "created_at": "2026-12-14T17:46:48.639Z",
+      "session_id": "f6c13f95-2cbd-478d-842e-f5ab73bb5bfd",
+      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
+      "question_idx": 1,
+      "target_word": "VALAMI",
+      "guessed_word": "VALAMI",
+      "is_correct": true,
+      "elapsed_sec": 6
     }
   ]
 }
