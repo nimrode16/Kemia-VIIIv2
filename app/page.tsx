@@ -157,6 +157,45 @@ export default function WordleArenaPage() {
     }
   }, []);
 
+  const syncTimeRemaining = useCallback(
+    async (sess: GameSession | null, pr: ActivePreset | null, currentElapsed: number, useBeacon = false) => {
+      if (!sess || !pr || pr.mode !== 'EDE' || sess.status === 'FINISHED') return;
+      const limit = Number(pr.time_limit_sec || 0);
+      if (limit <= 0) return;
+      const rem = Math.max(0, limit - currentElapsed);
+      const payload = JSON.stringify({
+        action: 'SYNC_TIME',
+        sessionId: sess.id,
+        timeRemainingSec: rem,
+      });
+
+      if (useBeacon && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        try {
+          const blob = new Blob([payload], { type: 'application/json' });
+          navigator.sendBeacon('/api/game', blob);
+          return;
+        } catch {
+          // fallback fetch alább
+        }
+      }
+
+      try {
+        const res = await fetch('/api/game', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+        });
+        const data = await res.json();
+        if (data?.session) {
+          setSession(data.session);
+        }
+      } catch {
+        // hálózati hiba esetén sem akad meg a kilépés
+      }
+    },
+    []
+  );
+
   const startMode = async (selectedMode: 'EDE' | 'NIMROD') => {
     if (!user) return;
     setMode(selectedMode);
@@ -173,12 +212,33 @@ export default function WordleArenaPage() {
       setMode(null);
       return;
     }
+
+    const limit = Number(data.preset?.time_limit_sec || 0);
+    const savedRemaining =
+      typeof data.session?.time_remaining_sec === 'number'
+        ? Math.max(0, Math.min(limit, Number(data.session.time_remaining_sec)))
+        : limit;
+    const restoredElapsed = selectedMode === 'EDE' && limit > 0 ? Math.max(0, limit - savedRemaining) : 0;
+
     setPreset(data.preset);
     setSession(data.session);
-    setLogs(data.logs);
-    setElapsedSec(0);
+    setLogs(data.logs || []);
+    setElapsedSec(restoredElapsed);
     fetchLiveStandings(data.preset.id);
   };
+
+  const handleLeaveRound = async () => {
+    await syncTimeRemaining(session, preset, elapsedSec, false);
+    setMode(null);
+  };
+
+  useEffect(() => {
+    const onPageHide = () => {
+      syncTimeRemaining(session, preset, elapsedSec, true);
+    };
+    window.addEventListener('pagehide', onPageHide);
+    return () => window.removeEventListener('pagehide', onPageHide);
+  }, [session, preset, elapsedSec, syncTimeRemaining]);
 
   useEffect(() => {
     if (!preset) return;
@@ -209,7 +269,9 @@ export default function WordleArenaPage() {
             body: JSON.stringify({ action: 'TIMEOUT', sessionId: session.id }),
           })
             .then((r) => r.json())
-            .then((d) => setSession(d.session));
+            .then((d) => {
+              if (d?.session) setSession(d.session);
+            });
         }
         return next;
       });
@@ -236,7 +298,7 @@ export default function WordleArenaPage() {
     setLogs([
       ...logs,
       {
-        question_idx: session.current_question_idx,
+        question_idx: Number(session.current_question_idx ?? 0),
         guessed_word: currentGuess.toUpperCase(),
         colors: data.colors,
         is_correct: data.isCorrect,
@@ -418,8 +480,9 @@ export default function WordleArenaPage() {
     );
   }
 
-  const currentQ = preset.questions[session.current_question_idx];
-  const currentLogs = logs.filter((l) => l.question_idx === session.current_question_idx);
+  const qIdx = Number(session.current_question_idx ?? 0);
+  const currentQ = preset.questions[qIdx];
+  const currentLogs = logs.filter((l) => l.question_idx === qIdx);
   const remainingTime = Math.max(0, preset.time_limit_sec - elapsedSec);
 
   return (
@@ -450,7 +513,7 @@ export default function WordleArenaPage() {
               <div className="text-xs text-slate-400">{preset.mode === 'EDE' ? 'Pontszám' : 'Energia / Pont'}</div>
               <div className="text-2xl font-bold text-amber-400">{session.score}</div>
             </div>
-            <button onClick={() => setMode(null)} className="bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-lg text-xs">
+            <button onClick={handleLeaveRound} className="bg-slate-800 hover:bg-slate-700 px-3 py-2 rounded-lg text-xs">
               Kilépés
             </button>
           </div>
@@ -465,7 +528,7 @@ export default function WordleArenaPage() {
             <div className="flex flex-wrap justify-between items-start gap-4">
               <div>
                 <span className="text-xs bg-blue-500/20 text-blue-300 px-2.5 py-1 rounded-full">
-                  Kérdés: {session.current_question_idx + 1} / {preset.questions.length} ({currentQ.length} betűs szó)
+                  Kérdés: {qIdx + 1} / {preset.questions.length} ({currentQ.length} betűs szó)
                 </span>
                 <h3 className="text-2xl font-bold mt-2">{currentQ.clue}</h3>
               </div>
