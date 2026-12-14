@@ -213,7 +213,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Nincs aktív kör beállítva ehhez a módhoz!' }, { status: 404 });
     }
 
-    const safeQuestions = (preset.questions || []).map((q: { word: string; clue: string }) => ({
+    const questionsList = Array.isArray(preset.questions) ? preset.questions : [];
+    const safeQuestions = questionsList.map((q: { word: string; clue: string }) => ({
       clue: q.clue,
       length: String(q.word || '').trim().length,
     }));
@@ -226,7 +227,7 @@ export async function POST(req: Request) {
       .maybeSingle();
 
     if (!session) {
-      const { data: newSession } = await supabase
+      const { data: newSession, error: insertErr } = await supabase
         .from('game_sessions')
         .insert({
           user_id: userId,
@@ -234,10 +235,24 @@ export async function POST(req: Request) {
           mode,
           score: mode === 'NIMROD' ? 100 : 0,
           board_position: 0,
+          current_question_idx: 0,
+          hints_used: 0,
+          status: 'IN_PROGRESS',
+          time_remaining_sec: Number(preset.time_limit_sec || 0),
         })
         .select()
         .single();
+
+      if (insertErr || !newSession) {
+        return NextResponse.json(
+          { error: insertErr?.message || 'Nem sikerült elindítani a játékmenetet!' },
+          { status: 500 }
+        );
+      }
       session = newSession;
+    } else if (!session.status) {
+      session.status = 'IN_PROGRESS';
+      session.current_question_idx = Number(session.current_question_idx || 0);
     }
 
     const { data: logs } = await supabase
