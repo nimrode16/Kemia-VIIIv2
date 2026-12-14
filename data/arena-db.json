@@ -159,13 +159,13 @@
       "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
       "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
       "mode": "EDE",
-      "score": 501,
+      "score": 497,
       "board_position": 6,
       "current_question_idx": 2,
       "hints_used": 1,
       "status": "FINISHED",
-      "time_remaining_sec": 234,
-      "finished_at": "2026-12-14T18:03:43.210Z"
+      "time_remaining_sec": 231,
+      "finished_at": "2026-12-14T18:03:45.587Z"
     }
   ],
   "guess_logs": [
