@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
+      "username": "Admin",
+      "pin_code": "9999",
+      "is_admin": true,
+      "created_at": "2026-12-14T17:05:45.314Z"
+    },
+    {
+      "id": "d1ca9354-eb49-4dbf-aabc-25837a78b195",
+      "created_at": "2026-12-14T17:05:45.610Z",
+      "username": "nemes.nimrod",
+      "pin_code": "1234",
+      "is_admin": false,
+      "last_login_at": "2026-12-14T17:05:45.475Z"
+    }
+  ],
+  "game_presets": [],
+  "game_sessions": [],
+  "guess_logs": []
+}
