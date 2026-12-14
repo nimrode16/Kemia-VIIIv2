@@ -99,7 +99,9 @@
       "board_position": 0,
       "status": "FINISHED",
       "time_remaining_sec": 0,
-      "finished_at": "2026-12-14T17:37:47.863Z"
+      "finished_at": "2026-12-14T17:37:47.863Z",
+      "current_question_idx": 0,
+      "hints_used": 0
     },
     {
       "id": "74806191-3faf-42e4-b30a-b622bd832491",
