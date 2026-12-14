@@ -86,6 +86,29 @@
         }
       ],
       "is_active": true
+    },
+    {
+      "id": "dd4bb159-6859-4b11-878f-990f31023675",
+      "created_at": "2026-12-14T17:48:03.717Z",
+      "name": "proba (Másolat)",
+      "mode": "NIMROD",
+      "time_limit_sec": 300,
+      "max_attempts": 6,
+      "hint_cost": 50,
+      "time_bonus_multiplier": 1.5,
+      "questions": [
+        {
+          "word": "BOLYAI",
+          "clue": "Híres marosvásárhelyi elméleti líceum",
+          "hint": "6 betű, B-vel kezdődik"
+        },
+        {
+          "word": "VALAMI",
+          "clue": "proba",
+          "hint": "prova"
+        }
+      ],
+      "is_active": false
     }
   ],
   "game_sessions": [
