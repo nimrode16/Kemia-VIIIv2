@@ -22,7 +22,14 @@ interface GamePreset {
   is_active: boolean;
 }
 
-export default function AdminPanel({ onBack }: { onBack: () => void }) {
+export default function AdminPanel({
+  onBack,
+  currentUserId,
+}: {
+  onBack: () => void;
+  currentUserId?: string;
+}) {
+  void currentUserId;
   const [selectedMode, setSelectedMode] = useState<'EDE' | 'NIMROD'>('EDE');
   const [presets, setPresets] = useState<GamePreset[]>([]);
   const [name, setName] = useState('');
