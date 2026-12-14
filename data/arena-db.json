@@ -39,7 +39,7 @@
           "hint": "prova"
         }
       ],
-      "is_active": true
+      "is_active": false
     }
   ],
   "game_sessions": [],
