@@ -226,6 +226,8 @@ export async function POST(req: Request) {
       .eq('preset_id', preset.id)
       .maybeSingle();
 
+    const defaultTimeLimit = Number(preset.time_limit_sec || 0);
+
     if (!session) {
       const { data: newSession, error: insertErr } = await supabase
         .from('game_sessions')
@@ -238,7 +240,7 @@ export async function POST(req: Request) {
           current_question_idx: 0,
           hints_used: 0,
           status: 'IN_PROGRESS',
-          time_remaining_sec: Number(preset.time_limit_sec || 0),
+          time_remaining_sec: defaultTimeLimit,
         })
         .select()
         .single();
@@ -250,9 +252,34 @@ export async function POST(req: Request) {
         );
       }
       session = newSession;
-    } else if (!session.status) {
-      session.status = 'IN_PROGRESS';
-      session.current_question_idx = Number(session.current_question_idx || 0);
+    } else {
+      const normalizedIdx = Number(session.current_question_idx ?? 0);
+      const normalizedStatus = session.status || 'IN_PROGRESS';
+      const normalizedRemaining =
+        typeof session.time_remaining_sec === 'number'
+          ? session.time_remaining_sec
+          : defaultTimeLimit;
+
+      if (
+        session.current_question_idx !== normalizedIdx ||
+        session.status !== normalizedStatus ||
+        typeof session.time_remaining_sec !== 'number'
+      ) {
+        const { data: patchedSession } = await supabase
+          .from('game_sessions')
+          .update({
+            current_question_idx: normalizedIdx,
+            status: normalizedStatus,
+            time_remaining_sec: normalizedRemaining,
+            hints_used: Number(session.hints_used ?? 0),
+          })
+          .eq('id', session.id)
+          .select()
+          .single();
+        if (patchedSession) {
+          session = patchedSession;
+        }
+      }
     }
 
     const { data: logs } = await supabase
@@ -263,7 +290,7 @@ export async function POST(req: Request) {
 
     const formattedLogs = (logs || []).map(
       (l: { question_idx: number; guessed_word: string; target_word: string; is_correct: boolean }) => ({
-        question_idx: l.question_idx,
+        question_idx: Number(l.question_idx ?? 0),
         guessed_word: l.guessed_word,
         colors: evaluateWordle(l.guessed_word, l.target_word),
         is_correct: l.is_correct,
@@ -275,14 +302,41 @@ export async function POST(req: Request) {
         id: preset.id,
         name: preset.name,
         mode: preset.mode,
-        time_limit_sec: preset.time_limit_sec,
-        max_attempts: preset.max_attempts,
-        hint_cost: preset.hint_cost,
+        time_limit_sec: defaultTimeLimit,
+        max_attempts: Number(preset.max_attempts || 6),
+        hint_cost: Number(preset.hint_cost || 0),
         questions: safeQuestions,
       },
       session,
       logs: formattedLogs,
     });
+  }
+
+  // 2/B. IDŐ SZINKRONIZÁLÁSA KILÉPÉSKOR / FOLYTATÁSKOR
+  if (action === 'SYNC_TIME') {
+    const { sessionId, timeRemainingSec } = body;
+    const { data: session } = await supabase.from('game_sessions').select('*').eq('id', sessionId).single();
+    if (!session) {
+      return NextResponse.json({ error: 'Session nem található.' }, { status: 404 });
+    }
+    if (session.status === 'FINISHED') {
+      return NextResponse.json({ session });
+    }
+
+    const clampedRemaining = Math.max(0, Math.floor(Number(timeRemainingSec ?? 0)));
+    const { data: updated } = await supabase
+      .from('game_sessions')
+      .update({
+        time_remaining_sec: clampedRemaining,
+        ...(clampedRemaining === 0 && session.mode === 'EDE'
+          ? { status: 'FINISHED', finished_at: new Date().toISOString() }
+          : {}),
+      })
+      .eq('id', session.id)
+      .select()
+      .single();
+
+    return NextResponse.json({ session: updated || session });
   }
 
   // 3. TIPP ELLENŐRZÉSE
@@ -294,7 +348,9 @@ export async function POST(req: Request) {
     }
 
     const { data: preset } = await supabase.from('game_presets').select('*').eq('id', session.preset_id).single();
-    const currentQ = preset.questions[session.current_question_idx];
+    const questionsArr = Array.isArray(preset?.questions) ? preset.questions : [];
+    const currentIdx = Number(session.current_question_idx ?? 0);
+    const currentQ = questionsArr[currentIdx];
     if (!currentQ) return NextResponse.json({ error: 'Nincs több kérdés.' }, { status: 400 });
 
     const targetWord = String(currentQ.word).toUpperCase().trim();
@@ -306,28 +362,29 @@ export async function POST(req: Request) {
 
     const colors = evaluateWordle(cleanGuess, targetWord);
     const isCorrect = cleanGuess === targetWord;
+    const safeElapsed = Math.max(0, Math.floor(Number(elapsedSec ?? 0)));
 
     await supabase.from('guess_logs').insert({
       session_id: session.id,
       user_id: session.user_id,
-      question_idx: session.current_question_idx,
+      question_idx: currentIdx,
       target_word: targetWord,
       guessed_word: cleanGuess,
       is_correct: isCorrect,
-      elapsed_sec: elapsedSec,
+      elapsed_sec: safeElapsed,
     });
 
     const { count } = await supabase
       .from('guess_logs')
       .select('*', { count: 'exact', head: true })
       .eq('session_id', session.id)
-      .eq('question_idx', session.current_question_idx);
+      .eq('question_idx', currentIdx);
 
-    const outOfAttempts = !isCorrect && (count || 0) >= preset.max_attempts;
-    let nextIdx = session.current_question_idx;
-    let newScore = session.score;
-    let newPos = session.board_position;
-    let newStatus = session.status;
+    const outOfAttempts = !isCorrect && (count || 0) >= Number(preset.max_attempts || 6);
+    let nextIdx = currentIdx;
+    let newScore = Number(session.score || 0);
+    let newPos = Number(session.board_position || 0);
+    let newStatus = session.status || 'IN_PROGRESS';
 
     if (isCorrect) {
       newScore += 100;
@@ -337,11 +394,13 @@ export async function POST(req: Request) {
       nextIdx += 1;
     }
 
-    if (nextIdx >= preset.questions.length) {
+    const timeLimit = Number(preset.time_limit_sec || 0);
+    const remaining = Math.max(0, timeLimit - safeElapsed);
+
+    if (nextIdx >= questionsArr.length) {
       newStatus = 'FINISHED';
       if (session.mode === 'EDE') {
-        const remaining = Math.max(0, preset.time_limit_sec - elapsedSec);
-        newScore += Math.round(remaining * Number(preset.time_bonus_multiplier));
+        newScore += Math.round(remaining * Number(preset.time_bonus_multiplier || 0));
       }
     }
 
@@ -352,7 +411,7 @@ export async function POST(req: Request) {
         score: newScore,
         board_position: newPos,
         status: newStatus,
-        time_remaining_sec: Math.max(0, preset.time_limit_sec - elapsedSec),
+        time_remaining_sec: remaining,
         finished_at: newStatus === 'FINISHED' ? new Date().toISOString() : null,
       })
       .eq('id', session.id)
@@ -373,28 +432,39 @@ export async function POST(req: Request) {
     const { sessionId } = body;
     const { data: session } = await supabase.from('game_sessions').select('*').eq('id', sessionId).single();
     const { data: preset } = await supabase.from('game_presets').select('*').eq('id', session.preset_id).single();
-    const currentQ = preset.questions[session.current_question_idx];
+    const questionsArr = Array.isArray(preset?.questions) ? preset.questions : [];
+    const currentIdx = Number(session.current_question_idx ?? 0);
+    const currentQ = questionsArr[currentIdx];
+
+    if (!currentQ) {
+      return NextResponse.json({ error: 'Nincs aktív kérdés a hinthez.' }, { status: 400 });
+    }
+
+    const hintCost = Number(preset.hint_cost || 0);
+    const currentScore = Number(session.score || 0);
+    const currentPos = Number(session.board_position || 0);
+    const currentHints = Number(session.hints_used || 0);
 
     if (session.mode === 'EDE') {
-      if (session.score < preset.hint_cost) {
-        return NextResponse.json({ error: `Nincs elég pontod! (${preset.hint_cost} pont kell)` }, { status: 400 });
+      if (currentScore < hintCost) {
+        return NextResponse.json({ error: `Nincs elég pontod! (${hintCost} pont kell)` }, { status: 400 });
       }
       const { data: updated } = await supabase
         .from('game_sessions')
-        .update({ score: session.score - preset.hint_cost, hints_used: session.hints_used + 1 })
+        .update({ score: currentScore - hintCost, hints_used: currentHints + 1 })
         .eq('id', session.id)
         .select()
         .single();
       return NextResponse.json({ hint: currentQ.hint, session: updated });
     } else {
-      if (session.board_position < 1 && session.score < preset.hint_cost) {
+      if (currentPos < 1 && currentScore < hintCost) {
         return NextResponse.json({ error: 'Nincs elég energiád vagy meződ a hinthez!' }, { status: 400 });
       }
-      const newPos = Math.max(0, session.board_position - 1);
-      const newScore = Math.max(0, session.score - preset.hint_cost);
+      const newPos = Math.max(0, currentPos - 1);
+      const newScore = Math.max(0, currentScore - hintCost);
       const { data: updated } = await supabase
         .from('game_sessions')
-        .update({ board_position: newPos, score: newScore, hints_used: session.hints_used + 1 })
+        .update({ board_position: newPos, score: newScore, hints_used: currentHints + 1 })
         .eq('id', session.id)
         .select()
         .single();
