@@ -63,6 +63,29 @@
         }
       ],
       "is_active": true
+    },
+    {
+      "id": "4dbc8c50-3a61-44da-9b12-f3ed7fb2d491",
+      "created_at": "2026-12-14T17:10:09.748Z",
+      "name": "proba",
+      "mode": "NIMROD",
+      "time_limit_sec": 300,
+      "max_attempts": 6,
+      "hint_cost": 50,
+      "time_bonus_multiplier": 1.5,
+      "questions": [
+        {
+          "word": "BOLYAI",
+          "clue": "Híres marosvásárhelyi elméleti líceum",
+          "hint": "6 betű, B-vel kezdődik"
+        },
+        {
+          "word": "VALAMI",
+          "clue": "proba",
+          "hint": "prova"
+        }
+      ],
+      "is_active": true
     }
   ],
   "game_sessions": [
