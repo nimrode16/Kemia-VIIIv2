@@ -181,12 +181,13 @@
       "user_id": "33bda5d4-b1e2-46f4-9055-d29e3d2c53b6",
       "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
       "mode": "EDE",
-      "score": 0,
-      "board_position": 0,
-      "current_question_idx": 0,
+      "score": 100,
+      "board_position": 3,
+      "current_question_idx": 1,
       "hints_used": 0,
       "status": "IN_PROGRESS",
-      "time_remaining_sec": 300
+      "time_remaining_sec": 289,
+      "finished_at": null
     }
   ],
   "guess_logs": [
