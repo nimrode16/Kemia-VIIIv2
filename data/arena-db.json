@@ -311,6 +311,17 @@
       "guessed_word": "BOLYAI",
       "is_correct": true,
       "elapsed_sec": 13
+    },
+    {
+      "id": "87308da8-1e10-4a50-8ab8-4600b931d56c",
+      "created_at": "2026-12-14T18:07:07.816Z",
+      "session_id": "b0cdc426-6eb4-4458-9e7c-64548b927ec3",
+      "user_id": "33bda5d4-b1e2-46f4-9055-d29e3d2c53b6",
+      "question_idx": 0,
+      "target_word": "BOLYAI",
+      "guessed_word": "BOLYAI",
+      "is_correct": true,
+      "elapsed_sec": 15
     }
   ]
 }
