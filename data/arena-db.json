@@ -234,6 +234,17 @@
       "guessed_word": "ALATTA",
       "is_correct": false,
       "elapsed_sec": 28
+    },
+    {
+      "id": "b2af115c-82db-4ec0-8bb3-43f68e23499b",
+      "created_at": "2026-12-14T18:03:14.115Z",
+      "session_id": "53afcba5-7f68-4270-a267-306f0ea25807",
+      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
+      "question_idx": 1,
+      "target_word": "VALAMI",
+      "guessed_word": "VALAHO",
+      "is_correct": false,
+      "elapsed_sec": 39
     }
   ]
 }
