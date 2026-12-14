@@ -122,10 +122,10 @@
       "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
       "preset_id": "4dbc8c50-3a61-44da-9b12-f3ed7fb2d491",
       "mode": "NIMROD",
-      "score": 200,
-      "board_position": 3,
+      "score": 150,
+      "board_position": 2,
       "current_question_idx": 1,
-      "hints_used": 0,
+      "hints_used": 1,
       "status": "IN_PROGRESS",
       "time_remaining_sec": 292,
       "finished_at": null
