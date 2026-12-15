@@ -175,6 +175,14 @@
       "pin_code": "123456",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:33:05.491Z"
+    },
+    {
+      "id": "80260099-9867-489c-a85c-711b7582bd28",
+      "created_at": "2026-12-15T08:33:07.494Z",
+      "username": "Tamás",
+      "pin_code": "123456",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:33:07.383Z"
     }
   ],
   "game_presets": [
