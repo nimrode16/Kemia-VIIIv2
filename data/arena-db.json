@@ -767,6 +767,19 @@
       "hints_used": 0,
       "status": "IN_PROGRESS",
       "time_remaining_sec": 300
+    },
+    {
+      "id": "4cca508b-d0fe-4921-8b19-2c100d861650",
+      "created_at": "2026-12-15T08:37:23.964Z",
+      "user_id": "de58ed0f-e7aa-4f9e-97b8-131481daed05",
+      "preset_id": "33333333-3333-4333-8333-333333333303",
+      "mode": "EDE",
+      "score": 0,
+      "board_position": 0,
+      "current_question_idx": 0,
+      "hints_used": 0,
+      "status": "IN_PROGRESS",
+      "time_remaining_sec": 300
     }
   ],
   "guess_logs": [
