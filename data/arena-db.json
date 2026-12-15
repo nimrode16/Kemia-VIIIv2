@@ -544,6 +544,19 @@
       "hints_used": 0,
       "status": "IN_PROGRESS",
       "time_remaining_sec": 300
+    },
+    {
+      "id": "7710f75e-6356-4d81-b8d6-f43757d5e753",
+      "created_at": "2026-12-15T08:34:14.610Z",
+      "user_id": "fa278932-1687-4e5d-81c3-7f3fffafb665",
+      "preset_id": "33333333-3333-4333-8333-333333333303",
+      "mode": "EDE",
+      "score": 0,
+      "board_position": 0,
+      "current_question_idx": 0,
+      "hints_used": 0,
+      "status": "IN_PROGRESS",
+      "time_remaining_sec": 300
     }
   ],
   "guess_logs": []
