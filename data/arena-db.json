@@ -47,6 +47,14 @@
       "pin_code": "0000",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:32:06.987Z"
+    },
+    {
+      "id": "4ea51e01-c261-4172-a134-ed45f301e685",
+      "created_at": "2026-12-15T08:32:10.564Z",
+      "username": "Zsani",
+      "pin_code": "2011",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:32:10.467Z"
     }
   ],
   "game_presets": [
