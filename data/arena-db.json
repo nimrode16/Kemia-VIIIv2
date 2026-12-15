@@ -79,6 +79,14 @@
       "pin_code": "676968",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:32:20.345Z"
+    },
+    {
+      "id": "49aca1e1-2c10-4adb-aeb4-355f197c774e",
+      "created_at": "2026-12-15T08:32:25.847Z",
+      "username": "Israel epstein kirky",
+      "pin_code": "696969",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:32:25.727Z"
     }
   ],
   "game_presets": [
