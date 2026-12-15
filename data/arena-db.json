@@ -570,6 +570,19 @@
       "hints_used": 0,
       "status": "IN_PROGRESS",
       "time_remaining_sec": 300
+    },
+    {
+      "id": "988eef4b-103f-430c-aed9-837400335489",
+      "created_at": "2026-12-15T08:34:16.543Z",
+      "user_id": "7670a30f-637b-4ab5-8048-8691ec8df910",
+      "preset_id": "33333333-3333-4333-8333-333333333303",
+      "mode": "EDE",
+      "score": 0,
+      "board_position": 0,
+      "current_question_idx": 0,
+      "hints_used": 0,
+      "status": "IN_PROGRESS",
+      "time_remaining_sec": 300
     }
   ],
   "guess_logs": []
