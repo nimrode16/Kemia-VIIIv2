@@ -867,6 +867,17 @@
       "guessed_word": "OXIGEN",
       "is_correct": false,
       "elapsed_sec": 43
+    },
+    {
+      "id": "f9a4b16b-2e6c-49e2-946d-20238ad7efef",
+      "created_at": "2026-12-15T08:37:01.472Z",
+      "session_id": "51acd7d3-30cb-4e91-ab59-f04f23085419",
+      "user_id": "f8ed4dc5-187f-4e26-8120-90437b99a565",
+      "question_idx": 0,
+      "target_word": "KATION",
+      "guessed_word": "ÓLVASÓ",
+      "is_correct": false,
+      "elapsed_sec": 96
     }
   ]
 }
