@@ -95,6 +95,14 @@
       "pin_code": "110823",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:32:27.149Z"
+    },
+    {
+      "id": "f0376a1d-4976-4550-9f47-3b1c6988cade",
+      "created_at": "2026-12-15T08:32:28.273Z",
+      "username": "Sakkos",
+      "pin_code": "123456",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:32:27.861Z"
     }
   ],
   "game_presets": [
