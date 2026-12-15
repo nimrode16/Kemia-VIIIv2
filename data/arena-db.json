@@ -167,6 +167,14 @@
       "pin_code": "1614",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:33:01.594Z"
+    },
+    {
+      "id": "744ccf11-9c2d-42f4-950d-3e8c4aab5e55",
+      "created_at": "2026-12-15T08:33:05.625Z",
+      "username": "Jancsó Anett",
+      "pin_code": "123456",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:33:05.491Z"
     }
   ],
   "game_presets": [
