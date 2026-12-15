@@ -14,7 +14,7 @@
       "username": "nemes.nimrod",
       "pin_code": "1234",
       "is_admin": false,
-      "last_login_at": "2026-12-15T08:18:21.347Z"
+      "last_login_at": "2026-12-14T18:10:40.842Z"
     },
     {
       "id": "33bda5d4-b1e2-46f4-9055-d29e3d2c53b6",
@@ -35,403 +35,318 @@
   ],
   "game_presets": [
     {
-      "id": "3e6cd054-d498-4756-b8b5-d56769dd021f",
-      "created_at": "2026-12-14T17:08:48.076Z",
-      "name": "proba 1",
+      "id": "11111111-1111-4111-8111-111111111101",
+      "created_at": "2026-12-15T08:20:00.000Z",
+      "name": "jatek ede",
       "mode": "EDE",
       "time_limit_sec": 300,
-      "max_attempts": 6,
-      "hint_cost": 50,
-      "time_bonus_multiplier": 1.5,
+      "max_attempts": 5,
+      "hint_cost": 40,
+      "time_bonus_multiplier": 2,
       "questions": [
         {
-          "word": "BOLYAI",
-          "clue": "Híres marosvásárhelyi elméleti líceum",
-          "hint": "6 betű, B-vel kezdődik"
+          "word": "SOSAV",
+          "clue": "kerdes 1",
+          "hint": "Képlete HCl, és a gyomornedvben is megtalálható.",
+          "max_attempts": 5,
+          "hint_cost": 40
         },
         {
-          "word": "VALAMI",
-          "clue": "proba",
-          "hint": "prova"
+          "word": "LUG",
+          "clue": "kerdes 2",
+          "hint": "Bázikus kémhatású közeg, ellentéte a savas oldatnak.",
+          "max_attempts": 4,
+          "hint_cost": 35
+        },
+        {
+          "word": "KENSAV",
+          "clue": "kerdes 3",
+          "hint": "Képlete H2SO4, és az akkumulátorokban is használják.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "INDIKATOR",
+          "clue": "kerdes 4",
+          "hint": "Ilyen például a fenolftalein vagy a metilnarancs.",
+          "max_attempts": 6,
+          "hint_cost": 50
+        },
+        {
+          "word": "AMMONIA",
+          "clue": "kerdes 5",
+          "hint": "Képlete NH3, és egy nitrogénatomhoz három hidrogén kapcsolódik.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "KEKKO",
+          "clue": "kerdes 6",
+          "hint": "Képlete CuSO4, és régóta ismert gombaölő/fertőtlenítő anyag.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "SZULFAT",
+          "clue": "kerdes 7",
+          "hint": "Jellemzője az -SO4 csoport, kénsavból származik.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "KARBONAT",
+          "clue": "kerdes 8",
+          "hint": "-CO3 formában szerepel a táblázatban, és mészkőben is gyakori.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "BOMLAS",
+          "clue": "kerdes 9",
+          "hint": "Vázlata: AB -> A + B.",
+          "max_attempts": 5,
+          "hint_cost": 40
+        },
+        {
+          "word": "EGYESULES",
+          "clue": "kerdes 10",
+          "hint": "Vázlata: A + B -> AB.",
+          "max_attempts": 6,
+          "hint_cost": 50
+        }
+      ],
+      "is_active": true
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222202",
+      "created_at": "2026-12-15T08:21:00.000Z",
+      "name": "jatek nimrod",
+      "mode": "NIMROD",
+      "time_limit_sec": 300,
+      "max_attempts": 5,
+      "hint_cost": 45,
+      "time_bonus_multiplier": 2,
+      "questions": [
+        {
+          "word": "NITRAT",
+          "clue": "kerdes 1",
+          "hint": "Képlete -NO3, és műtrágyákban is előfordul.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "FOSZFAT",
+          "clue": "kerdes 2",
+          "hint": "Jellemzője a -PO4 csoport.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "KONYHASO",
+          "clue": "kerdes 3",
+          "hint": "Képlete NaCl, és kristályos só.",
+          "max_attempts": 6,
+          "hint_cost": 40
+        },
+        {
+          "word": "MAROSZODA",
+          "clue": "kerdes 4",
+          "hint": "Képlete NaOH, és szappankészítésnél is használják.",
+          "max_attempts": 6,
+          "hint_cost": 50
+        },
+        {
+          "word": "NITRIT",
+          "clue": "kerdes 5",
+          "hint": "Jellemzője az -NO2 csoport.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "SZULFIT",
+          "clue": "kerdes 6",
+          "hint": "Jellemzője az -SO3 csoport.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "FOSZFIT",
+          "clue": "kerdes 7",
+          "hint": "Jellemzője a -PO3 csoport.",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "SAVAS",
+          "clue": "kerdes 8",
+          "hint": "Jellemző a híg HCl és a híg H2SO4 oldatokra.",
+          "max_attempts": 5,
+          "hint_cost": 40
+        },
+        {
+          "word": "FENOLFTALEIN",
+          "clue": "kerdes 9",
+          "hint": "F-fel kezdődő, 13 betűs indikátornév.",
+          "max_attempts": 7,
+          "hint_cost": 60
+        },
+        {
+          "word": "METILNARANC",
+          "clue": "kerdes 10",
+          "hint": "Narancssárga árnyalatról is ismert indikátor (12 betűs, ékezet nélkül).",
+          "max_attempts": 7,
+          "hint_cost": 60
         }
       ],
       "is_active": false
     },
     {
-      "id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
-      "created_at": "2026-12-14T17:08:51.453Z",
-      "name": "proba 1",
+      "id": "33333333-3333-4333-8333-333333333303",
+      "created_at": "2026-12-15T10:22:00.000Z",
+      "name": "ede jatek 2",
       "mode": "EDE",
       "time_limit_sec": 300,
-      "max_attempts": 6,
-      "hint_cost": 50,
-      "time_bonus_multiplier": 1.5,
+      "max_attempts": 5,
+      "hint_cost": 45,
+      "time_bonus_multiplier": 2,
       "questions": [
         {
-          "word": "BOLYAI",
-          "clue": "Híres marosvásárhelyi elméleti líceum",
-          "hint": "6 betű, B-vel kezdődik"
+          "word": "KATION",
+          "clue": "kerdes 1",
+          "hint": "a pozitiv toltestu ion neve",
+          "max_attempts": 5,
+          "hint_cost": 40
         },
         {
-          "word": "VALAMI",
-          "clue": "proba",
-          "hint": "prova"
-        }
-      ],
-      "is_active": false
-    },
-    {
-      "id": "4dbc8c50-3a61-44da-9b12-f3ed7fb2d491",
-      "created_at": "2026-12-14T17:10:09.748Z",
-      "name": "proba",
-      "mode": "NIMROD",
-      "time_limit_sec": 300,
-      "max_attempts": 6,
-      "hint_cost": 50,
-      "time_bonus_multiplier": 1.5,
-      "questions": [
-        {
-          "word": "BOLYAI",
-          "clue": "Híres marosvásárhelyi elméleti líceum",
-          "hint": "6 betű, B-vel kezdődik"
+          "word": "OXIGEN",
+          "clue": "kerdes 2",
+          "hint": "amit minden percben belelegzel",
+          "max_attempts": 5,
+          "hint_cost": 40
         },
         {
-          "word": "VALAMI",
-          "clue": "proba",
-          "hint": "prova"
-        }
-      ],
-      "is_active": false
-    },
-    {
-      "id": "dd4bb159-6859-4b11-878f-990f31023675",
-      "created_at": "2026-12-14T17:48:03.717Z",
-      "name": "proba (Másolat)",
-      "mode": "NIMROD",
-      "time_limit_sec": 300,
-      "max_attempts": 6,
-      "hint_cost": 50,
-      "time_bonus_multiplier": 1.5,
-      "questions": [
-        {
-          "word": "BOLYAI",
-          "clue": "Híres marosvásárhelyi elméleti líceum",
-          "hint": "6 betű, B-vel kezdődik"
+          "word": "SAV",
+          "clue": "kerdes 3",
+          "hint": "maro hatasu, pH 7 alatti",
+          "max_attempts": 4,
+          "hint_cost": 35
         },
         {
-          "word": "VALAMI",
-          "clue": "proba",
-          "hint": "prova"
+          "word": "HIDROGEN",
+          "clue": "kerdes 4",
+          "hint": "a legkonnyebb elem a vilagegyetemben",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "REAKCIO",
+          "clue": "kerdes 5",
+          "hint": "ket vagy tobb anyag kolcsonhatasa",
+          "max_attempts": 5,
+          "hint_cost": 45
+        },
+        {
+          "word": "FENOLFTALEIN",
+          "clue": "kerdes 6",
+          "hint": "lugban lilasvorosre valtozo indikator",
+          "max_attempts": 7,
+          "hint_cost": 60
+        },
+        {
+          "word": "ATOM",
+          "clue": "kerdes 7",
+          "hint": "az elemek legkisebb onallo egysege",
+          "max_attempts": 4,
+          "hint_cost": 35
+        },
+        {
+          "word": "FORRASPONT",
+          "clue": "kerdes 8",
+          "hint": "amikor a folyadek forrni kezd",
+          "max_attempts": 6,
+          "hint_cost": 50
+        },
+        {
+          "word": "PERIODUSOS RENDSZER",
+          "clue": "kerdes 9",
+          "hint": "Mendelejev hires tablazata",
+          "max_attempts": 7,
+          "hint_cost": 60
+        },
+        {
+          "word": "H2O",
+          "clue": "kerdes 10",
+          "hint": "a viz legismertebb jelolese",
+          "max_attempts": 4,
+          "hint_cost": 35
+        },
+        {
+          "word": "ANION",
+          "clue": "kerdes 11",
+          "hint": "negativ toltestu ion",
+          "max_attempts": 5,
+          "hint_cost": 40
+        },
+        {
+          "word": "VIZ",
+          "clue": "kerdes 12",
+          "hint": "amit minden nap iszunk",
+          "max_attempts": 4,
+          "hint_cost": 35
+        },
+        {
+          "word": "KLOR",
+          "clue": "kerdes 13",
+          "hint": "amit a medencekben talalhatsz",
+          "max_attempts": 4,
+          "hint_cost": 35
+        },
+        {
+          "word": "OH",
+          "clue": "kerdes 14",
+          "hint": "a bazisok vegzodese",
+          "max_attempts": 4,
+          "hint_cost": 35
+        },
+        {
+          "word": "KONYHASO",
+          "clue": "kerdes 15",
+          "hint": "naponta eszed",
+          "max_attempts": 6,
+          "hint_cost": 45
+        },
+        {
+          "word": "METILNARANCS",
+          "clue": "kerdes 16",
+          "hint": "egy fajta indikator",
+          "max_attempts": 7,
+          "hint_cost": 55
+        },
+        {
+          "word": "NH3",
+          "clue": "kerdes 17",
+          "hint": "a meduzacsipest enyhiti",
+          "max_attempts": 4,
+          "hint_cost": 35
+        },
+        {
+          "word": "SZEN",
+          "clue": "kerdes 18",
+          "hint": "az egyik legelterjedtebb nemfem amit banyaszhatnak",
+          "max_attempts": 4,
+          "hint_cost": 35
+        },
+        {
+          "word": "KEMIA",
+          "clue": "kerdes 19",
+          "hint": "a mai fotema",
+          "max_attempts": 5,
+          "hint_cost": 40
         }
       ],
       "is_active": false
     }
   ],
-  "game_sessions": [
-    {
-      "id": "a8659875-bf94-46b5-8d04-fe06cec8e06d",
-      "created_at": "2026-12-14T17:09:30.486Z",
-      "user_id": "d1ca9354-eb49-4dbf-aabc-25837a78b195",
-      "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
-      "mode": "EDE",
-      "score": 0,
-      "board_position": 0,
-      "status": "FINISHED",
-      "time_remaining_sec": 0,
-      "finished_at": "2026-12-14T17:37:47.863Z",
-      "current_question_idx": 0,
-      "hints_used": 0
-    },
-    {
-      "id": "74806191-3faf-42e4-b30a-b622bd832491",
-      "created_at": "2026-12-14T17:10:15.958Z",
-      "user_id": "d1ca9354-eb49-4dbf-aabc-25837a78b195",
-      "preset_id": "4dbc8c50-3a61-44da-9b12-f3ed7fb2d491",
-      "mode": "NIMROD",
-      "score": 100,
-      "board_position": 0,
-      "current_question_idx": 0,
-      "status": "IN_PROGRESS",
-      "time_remaining_sec": 300,
-      "hints_used": 0
-    },
-    {
-      "id": "f6c13f95-2cbd-478d-842e-f5ab73bb5bfd",
-      "created_at": "2026-12-14T17:45:45.807Z",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "preset_id": "4dbc8c50-3a61-44da-9b12-f3ed7fb2d491",
-      "mode": "NIMROD",
-      "score": 250,
-      "board_position": 5,
-      "current_question_idx": 2,
-      "hints_used": 1,
-      "status": "FINISHED",
-      "time_remaining_sec": 294,
-      "finished_at": "2026-12-14T17:46:49.822Z"
-    },
-    {
-      "id": "53afcba5-7f68-4270-a267-306f0ea25807",
-      "created_at": "2026-12-14T18:02:30.320Z",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
-      "mode": "EDE",
-      "score": 497,
-      "board_position": 6,
-      "current_question_idx": 2,
-      "hints_used": 1,
-      "status": "FINISHED",
-      "time_remaining_sec": 231,
-      "finished_at": "2026-12-14T18:03:45.587Z"
-    },
-    {
-      "id": "b0cdc426-6eb4-4458-9e7c-64548b927ec3",
-      "created_at": "2026-12-14T18:06:50.511Z",
-      "user_id": "33bda5d4-b1e2-46f4-9055-d29e3d2c53b6",
-      "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
-      "mode": "EDE",
-      "score": 614,
-      "board_position": 6,
-      "current_question_idx": 2,
-      "hints_used": 0,
-      "status": "FINISHED",
-      "time_remaining_sec": 276,
-      "finished_at": "2026-12-14T18:07:19.128Z"
-    },
-    {
-      "id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
-      "created_at": "2026-12-15T08:14:10.316Z",
-      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
-      "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
-      "mode": "EDE",
-      "score": 551,
-      "board_position": 6,
-      "current_question_idx": 2,
-      "hints_used": 0,
-      "status": "FINISHED",
-      "time_remaining_sec": 234,
-      "finished_at": "2026-12-15T08:15:22.275Z"
-    }
-  ],
-  "guess_logs": [
-    {
-      "id": "350ab34d-6fd2-461a-b07b-99dba12fa087",
-      "created_at": "2026-12-14T17:45:56.132Z",
-      "session_id": "f6c13f95-2cbd-478d-842e-f5ab73bb5bfd",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "BOLYAI",
-      "is_correct": true,
-      "elapsed_sec": 8
-    },
-    {
-      "id": "ab9501a4-8b47-42ed-834e-c208138b9c13",
-      "created_at": "2026-12-14T17:46:48.639Z",
-      "session_id": "f6c13f95-2cbd-478d-842e-f5ab73bb5bfd",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "VALAMI",
-      "is_correct": true,
-      "elapsed_sec": 6
-    },
-    {
-      "id": "9b613a83-c133-4e9c-acbd-0a145fdd77d2",
-      "created_at": "2026-12-14T18:02:38.705Z",
-      "session_id": "53afcba5-7f68-4270-a267-306f0ea25807",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "BOLYAI",
-      "is_correct": true,
-      "elapsed_sec": 6
-    },
-    {
-      "id": "37cb5e9f-fe3b-45ea-8855-f9bac0857d61",
-      "created_at": "2026-12-14T18:02:41.340Z",
-      "session_id": "53afcba5-7f68-4270-a267-306f0ea25807",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "BOLYAI",
-      "is_correct": true,
-      "elapsed_sec": 8
-    },
-    {
-      "id": "85d2f560-b280-49a8-be35-7a401ebb85af",
-      "created_at": "2026-12-14T18:02:59.305Z",
-      "session_id": "53afcba5-7f68-4270-a267-306f0ea25807",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "ALATTA",
-      "is_correct": false,
-      "elapsed_sec": 25
-    },
-    {
-      "id": "1844c35e-ff71-474b-94ac-f1e689ce5003",
-      "created_at": "2026-12-14T18:03:03.705Z",
-      "session_id": "53afcba5-7f68-4270-a267-306f0ea25807",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "ALATTA",
-      "is_correct": false,
-      "elapsed_sec": 28
-    },
-    {
-      "id": "b2af115c-82db-4ec0-8bb3-43f68e23499b",
-      "created_at": "2026-12-14T18:03:14.115Z",
-      "session_id": "53afcba5-7f68-4270-a267-306f0ea25807",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "VALAHO",
-      "is_correct": false,
-      "elapsed_sec": 39
-    },
-    {
-      "id": "65b0807d-5023-4e3b-9ea0-aa1f8594c62e",
-      "created_at": "2026-12-14T18:03:41.951Z",
-      "session_id": "53afcba5-7f68-4270-a267-306f0ea25807",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "VALAMI",
-      "is_correct": true,
-      "elapsed_sec": 66
-    },
-    {
-      "id": "9fdc6904-8591-4219-9d73-5771d8a4a286",
-      "created_at": "2026-12-14T18:03:44.468Z",
-      "session_id": "53afcba5-7f68-4270-a267-306f0ea25807",
-      "user_id": "c3c995b7-dffe-440f-b79e-ecba87afd101",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "VALAMI",
-      "is_correct": true,
-      "elapsed_sec": 69
-    },
-    {
-      "id": "436f0203-9fe7-4717-9fd3-508ebde38ec8",
-      "created_at": "2026-12-14T18:07:04.300Z",
-      "session_id": "b0cdc426-6eb4-4458-9e7c-64548b927ec3",
-      "user_id": "33bda5d4-b1e2-46f4-9055-d29e3d2c53b6",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "BOLYAI",
-      "is_correct": true,
-      "elapsed_sec": 11
-    },
-    {
-      "id": "0ce935a4-7a0f-4cb0-8009-1247e0732999",
-      "created_at": "2026-12-14T18:07:05.578Z",
-      "session_id": "b0cdc426-6eb4-4458-9e7c-64548b927ec3",
-      "user_id": "33bda5d4-b1e2-46f4-9055-d29e3d2c53b6",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "BOLYAI",
-      "is_correct": true,
-      "elapsed_sec": 13
-    },
-    {
-      "id": "87308da8-1e10-4a50-8ab8-4600b931d56c",
-      "created_at": "2026-12-14T18:07:07.816Z",
-      "session_id": "b0cdc426-6eb4-4458-9e7c-64548b927ec3",
-      "user_id": "33bda5d4-b1e2-46f4-9055-d29e3d2c53b6",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "BOLYAI",
-      "is_correct": true,
-      "elapsed_sec": 15
-    },
-    {
-      "id": "2e8b4703-950a-48f2-8b35-3ee88d590ed6",
-      "created_at": "2026-12-14T18:07:18.065Z",
-      "session_id": "b0cdc426-6eb4-4458-9e7c-64548b927ec3",
-      "user_id": "33bda5d4-b1e2-46f4-9055-d29e3d2c53b6",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "VALAMI",
-      "is_correct": true,
-      "elapsed_sec": 24
-    },
-    {
-      "id": "5dddd945-7e79-45f8-a82a-5d0e0b455e9b",
-      "created_at": "2026-12-15T08:14:45.337Z",
-      "session_id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
-      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "NEMTOM",
-      "is_correct": false,
-      "elapsed_sec": 33
-    },
-    {
-      "id": "fb166e98-072a-4493-ad2d-ee79c78662e7",
-      "created_at": "2026-12-15T08:14:47.836Z",
-      "session_id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
-      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "NEMTOM",
-      "is_correct": false,
-      "elapsed_sec": 35
-    },
-    {
-      "id": "71425504-ac5c-44b0-bcee-124c6ad168a8",
-      "created_at": "2026-12-15T08:14:48.894Z",
-      "session_id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
-      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "NEMTOM",
-      "is_correct": false,
-      "elapsed_sec": 35
-    },
-    {
-      "id": "02343e63-9c69-47bf-b742-ec071a122992",
-      "created_at": "2026-12-15T08:15:06.588Z",
-      "session_id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
-      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "BOLYAI",
-      "is_correct": true,
-      "elapsed_sec": 52
-    },
-    {
-      "id": "2555ee11-90b4-4d22-a656-91bc3a6744b9",
-      "created_at": "2026-12-15T08:15:09.186Z",
-      "session_id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
-      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "BOLYAI",
-      "is_correct": false,
-      "elapsed_sec": 55
-    },
-    {
-      "id": "92526df3-972e-4507-bfa0-9bc0200f31d5",
-      "created_at": "2026-12-15T08:15:11.497Z",
-      "session_id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
-      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
-      "question_idx": 0,
-      "target_word": "BOLYAI",
-      "guessed_word": "BOLYAI",
-      "is_correct": true,
-      "elapsed_sec": 54
-    },
-    {
-      "id": "379766e1-ce33-432d-abd5-596798b6e672",
-      "created_at": "2026-12-15T08:15:21.110Z",
-      "session_id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
-      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
-      "question_idx": 1,
-      "target_word": "VALAMI",
-      "guessed_word": "VALAMI",
-      "is_correct": true,
-      "elapsed_sec": 66
-    }
-  ]
+  "game_sessions": [],
+  "guess_logs": []
 }
