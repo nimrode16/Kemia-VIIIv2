@@ -55,6 +55,14 @@
       "pin_code": "2011",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:32:10.467Z"
+    },
+    {
+      "id": "5400ad2d-d2f9-4b37-8e51-b1c27484212c",
+      "created_at": "2026-12-15T08:32:16.545Z",
+      "username": "Stefi",
+      "pin_code": "1213",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:32:16.435Z"
     }
   ],
   "game_presets": [
