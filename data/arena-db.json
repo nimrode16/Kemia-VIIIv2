@@ -825,6 +825,17 @@
       "guessed_word": "OXIGEN",
       "is_correct": false,
       "elapsed_sec": 36
+    },
+    {
+      "id": "7e6fdfed-4cd9-4533-9a4f-9107245a3531",
+      "created_at": "2026-12-15T08:36:05.817Z",
+      "session_id": "9986e500-ecaf-425b-a8c5-409a6167d5cc",
+      "user_id": "f7372ed7-3f05-43de-ad79-3ab24bf351a6",
+      "question_idx": 0,
+      "target_word": "KATION",
+      "guessed_word": "OXIGEN",
+      "is_correct": false,
+      "elapsed_sec": 43
     }
   ]
 }
