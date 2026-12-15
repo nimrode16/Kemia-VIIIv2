@@ -196,6 +196,19 @@
       "status": "FINISHED",
       "time_remaining_sec": 276,
       "finished_at": "2026-12-14T18:07:19.128Z"
+    },
+    {
+      "id": "84cbe8ea-4da5-4ad5-a36f-bb6d6a88075f",
+      "created_at": "2026-12-15T08:14:10.316Z",
+      "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
+      "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
+      "mode": "EDE",
+      "score": 0,
+      "board_position": 0,
+      "current_question_idx": 0,
+      "hints_used": 0,
+      "status": "IN_PROGRESS",
+      "time_remaining_sec": 300
     }
   ],
   "guess_logs": [
