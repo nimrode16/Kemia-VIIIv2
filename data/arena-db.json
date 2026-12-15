@@ -31,6 +31,14 @@
       "pin_code": "9999",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:13:32.839Z"
+    },
+    {
+      "id": "8eedd1cf-e37a-4c98-b92f-7c94ba164e47",
+      "created_at": "2026-12-15T08:32:06.261Z",
+      "username": "Rahel",
+      "pin_code": "2012",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:32:06.168Z"
     }
   ],
   "game_presets": [
