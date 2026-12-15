@@ -39,6 +39,14 @@
       "pin_code": "2012",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:32:06.168Z"
+    },
+    {
+      "id": "7670a30f-637b-4ab5-8048-8691ec8df910",
+      "created_at": "2026-12-15T08:32:07.133Z",
+      "username": "Abel",
+      "pin_code": "0000",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:32:06.987Z"
     }
   ],
   "game_presets": [
