@@ -203,13 +203,13 @@
       "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
       "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
       "mode": "EDE",
-      "score": 100,
-      "board_position": 3,
-      "current_question_idx": 1,
+      "score": 551,
+      "board_position": 6,
+      "current_question_idx": 2,
       "hints_used": 0,
-      "status": "IN_PROGRESS",
-      "time_remaining_sec": 246,
-      "finished_at": null
+      "status": "FINISHED",
+      "time_remaining_sec": 234,
+      "finished_at": "2026-12-15T08:15:22.275Z"
     }
   ],
   "guess_logs": [
