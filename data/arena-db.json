@@ -528,7 +528,7 @@
           "hint_cost": 40
         }
       ],
-      "is_active": false
+      "is_active": true
     }
   ],
   "game_sessions": [],
