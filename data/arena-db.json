@@ -143,6 +143,14 @@
       "pin_code": "123456",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:32:52.474Z"
+    },
+    {
+      "id": "1fafa4d7-002d-4d82-ade7-5c5e1504022a",
+      "created_at": "2026-12-15T08:32:53.700Z",
+      "username": "Szentgyörgyi Réka",
+      "pin_code": "1205",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:32:52.300Z"
     }
   ],
   "game_presets": [
