@@ -203,12 +203,12 @@
       "user_id": "1c71f00e-6a07-4256-abc9-a56a2c4de3bd",
       "preset_id": "8ec70ec3-5553-4399-a7a8-025c2b8df255",
       "mode": "EDE",
-      "score": 0,
-      "board_position": 0,
-      "current_question_idx": 0,
+      "score": 100,
+      "board_position": 3,
+      "current_question_idx": 1,
       "hints_used": 0,
       "status": "IN_PROGRESS",
-      "time_remaining_sec": 264,
+      "time_remaining_sec": 248,
       "finished_at": null
     }
   ],
