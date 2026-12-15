@@ -904,6 +904,17 @@
       "guessed_word": "ÓLVASÓ",
       "is_correct": false,
       "elapsed_sec": 95
+    },
+    {
+      "id": "c30362b6-63d4-44db-98e3-ea62964793ca",
+      "created_at": "2026-12-15T08:37:54.828Z",
+      "session_id": "9350f622-ea3a-499e-a920-82603cae95ff",
+      "user_id": "e0c4d164-ba05-4ec1-998f-47a6751e09c4",
+      "question_idx": 0,
+      "target_word": "KATION",
+      "guessed_word": "CIGANY",
+      "is_correct": false,
+      "elapsed_sec": 23
     }
   ]
 }
