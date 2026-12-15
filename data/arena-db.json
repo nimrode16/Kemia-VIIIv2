@@ -111,6 +111,14 @@
       "pin_code": "123456",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:32:28.645Z"
+    },
+    {
+      "id": "5607219c-7d1c-47f0-957e-7a3abe69ef1b",
+      "created_at": "2026-12-15T08:32:31.771Z",
+      "username": "Zoe",
+      "pin_code": "696969",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:32:31.657Z"
     }
   ],
   "game_presets": [
