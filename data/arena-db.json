@@ -231,6 +231,14 @@
       "pin_code": "696969",
       "is_admin": false,
       "last_login_at": "2026-12-15T08:36:21.219Z"
+    },
+    {
+      "id": "de58ed0f-e7aa-4f9e-97b8-131481daed05",
+      "created_at": "2026-12-15T08:36:26.957Z",
+      "username": "Gatti",
+      "pin_code": "12345",
+      "is_admin": false,
+      "last_login_at": "2026-12-15T08:36:26.575Z"
     }
   ],
   "game_presets": [
