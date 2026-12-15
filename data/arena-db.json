@@ -708,6 +708,19 @@
       "hints_used": 0,
       "status": "IN_PROGRESS",
       "time_remaining_sec": 300
+    },
+    {
+      "id": "51acd7d3-30cb-4e91-ab59-f04f23085419",
+      "created_at": "2026-12-15T08:35:23.097Z",
+      "user_id": "f8ed4dc5-187f-4e26-8120-90437b99a565",
+      "preset_id": "33333333-3333-4333-8333-333333333303",
+      "mode": "EDE",
+      "score": 0,
+      "board_position": 0,
+      "current_question_idx": 0,
+      "hints_used": 0,
+      "status": "IN_PROGRESS",
+      "time_remaining_sec": 300
     }
   ],
   "guess_logs": []
