@@ -766,7 +766,8 @@
       "current_question_idx": 0,
       "hints_used": 0,
       "status": "IN_PROGRESS",
-      "time_remaining_sec": 300
+      "time_remaining_sec": 285,
+      "finished_at": null
     },
     {
       "id": "4cca508b-d0fe-4921-8b19-2c100d861650",
